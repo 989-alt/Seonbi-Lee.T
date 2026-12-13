@@ -16,8 +16,8 @@ describe("내장 행: 교실 보드", () => {
   it("학급운영 칸의 추천 슬롯에 들어간다", () => {
     const apps = toApps(withBuiltin([]));
     const g = groupForLibrary(apps, "").find((x) => x.stage === 2)!;
-    expect(g.featured.map((a) => a.name)).toEqual(["교실 보드"]);
-    expect(g.emptySlots).toBe(2);
+    expect(g.featured.map((a) => a.name)).toEqual(["교실 보드", "졸업영상 만들기"]);
+    expect(g.emptySlots).toBe(1);
   });
   it("누르면 놀이터 화면이 아니라 /board 로 가는 사이트 내부 링크다", () => {
     const app = toApps(withBuiltin([]))[0];
@@ -33,7 +33,7 @@ describe("내장 행: 교실 보드", () => {
   it("자리바꾸기(순서 1) 다음에 놓인다", () => {
     const seat = dbRow({ slug: "seat-changer", title_ko: "자리바꾸기", featured_order: 1, id: "s" });
     const g = groupForLibrary(toApps(withBuiltin([seat])), "").find((x) => x.stage === 2)!;
-    expect(g.featured.map((a) => a.name)).toEqual(["자리바꾸기", "교실 보드"]);
+    expect(g.featured.map((a) => a.name)).toEqual(["자리바꾸기", "교실 보드", "졸업영상 만들기"]);
   });
   it("같은 slug가 DB에 있으면 DB가 이긴다", () => {
     const rows = withBuiltin([dbRow({ slug: SLUG })]);
