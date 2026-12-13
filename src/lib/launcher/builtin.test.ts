@@ -37,10 +37,22 @@ describe("내장 행: 교실 보드", () => {
   });
   it("같은 slug가 DB에 있으면 DB가 이긴다", () => {
     const rows = withBuiltin([dbRow({ slug: SLUG })]);
-    expect(rows).toHaveLength(1);
+    expect(rows.filter((r) => r.slug === SLUG)).toHaveLength(1);
     expect(rows[0].title_ko).toBe("DB 쪽 제목");
   });
   it("DB 행이 없어도(읽기 실패) 내장 행은 남는다", () => {
-    expect(withBuiltin([]).map((r) => r.slug)).toEqual([SLUG]);
+    expect(withBuiltin([]).map((r) => r.slug)).toEqual([SLUG, "graduation-video"]);
+  });
+});
+
+describe("내장 행: 졸업영상 만들기", () => {
+  const app = () => toApps(withBuiltin([])).find((a) => a.slug === "graduation-video")!;
+  it("학급운영 칸에 들어가고, 누르면 /graduation-video 안내 페이지로 간다", () => {
+    expect(app().stage).toBe(2);
+    expect(app().action).toEqual({ kind: "internal", href: "/graduation-video" });
+    expect(app().thumb).toBe("/graduation-video/s7.webp");
+  });
+  it("학생용 화면에는 나오지 않는다", () => {
+    expect(isStudentApp(app())).toBe(false);
   });
 });
