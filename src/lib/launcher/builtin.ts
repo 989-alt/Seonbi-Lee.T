@@ -47,8 +47,8 @@ export const BUILTIN_ROWS: ProjectRow[] = [
     published_at: null,
     created_at: "2026-12-13T00:00:00Z",
     updated_at: "2026-12-13T00:00:00Z",
-    featured: false,
-    featured_order: null,
+    featured: true,
+    featured_order: 3, // 자리바꾸기(1)·교실 보드(2) 다음, 학급운영 칸 세 번째
     tag: "학급운영",
     grade: "교사용",
     hero_image_path: null,
