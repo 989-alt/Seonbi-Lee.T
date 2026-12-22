@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 
-const VERSION = "1.2.3";
+const VERSION = "1.3.0";
 const SIZE = "826MB";
 /** 공개 저장소의 릴리즈 파일(설치 파일과 사용 설명서 HTML을 한 폴더로 묶은 zip). 포트폴리오 규칙상 저장소 페이지가 아니라 파일 주소만 건다 */
 const INSTALLER = `https://github.com/989-alt/graduation-video-release/releases/download/v${VERSION}/gradvid-${VERSION}-windows.zip`;
@@ -58,7 +58,7 @@ const FEATURES: { tag: string; title: string; body: ReactNode }[] = [
   {
     tag: "BEAT",
     title: "음악 박자에 맞춘 화면 전환",
-    body: "저작권 걱정 없는 음악 40곡이 들어 있어요. 곡의 힘찬 부분에서는 여러 장을 한 화면에 모으고, 박자마다 사진이 넘어가요. 내 음악 파일도 넣을 수 있어요.",
+    body: "AI로 만든 음악 40곡이 들어 있어요. 비상업적인 용도로만 써 주세요. 곡의 힘찬 부분에서는 여러 장을 한 화면에 모으고, 박자마다 사진이 넘어가요. 내 음악 파일도 넣을 수 있어요.",
   },
   {
     tag: "TEMPLATE",
@@ -73,7 +73,7 @@ const FEATURES: { tag: string; title: string; body: ReactNode }[] = [
   {
     tag: "EDIT",
     title: "편집기",
-    body: "타임라인에서 사진과 순서, 보여 주는 길이를 바꾸고, 자막을 고치고, 그림을 넣고, 화면 일부를 가려요. 되돌리기와 단축키도 있어요.",
+    body: "타임라인에서 사진과 순서, 보여 주는 길이, 노래 길이를 바꾸고, 자막을 고치고, 그림을 넣고, 화면 일부를 가려요. 되돌리기와 단축키도 있어요.",
   },
   {
     tag: "OFFLINE",
